@@ -171,25 +171,27 @@ export default async function LocationDetailPage({
               ))}
             </div>
 
-            {/* Services Available in This Market */}
+            {/* Unique Localized Service Pages in This Market */}
             <Reveal className="mt-12 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
               <div className="flex items-center gap-2 text-navy-900">
                 <Wrench className="h-5 w-5 text-orange-600" aria-hidden="true" />
                 <h2 className="font-display text-2xl font-extrabold">
-                  All 9 Core Services Available in {loc.name}
+                  All 9 Core Plumbing Services in {loc.cityState}
                 </h2>
               </div>
               <p className="mt-2 text-sm text-slate-600 sm:text-base">
-                Every core plumbing specialty below is dispatched directly throughout {loc.cityState} ({loc.zipCode}):
+                Select any dedicated {loc.name} ({loc.zipCode}) service page below for neighborhood-specific diagnostics, warning signs, and phone-only dispatch readiness:
               </p>
               <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {SERVICES.map((svc) => (
                   <Link
                     key={svc.slug}
-                    href={`/services/${svc.slug}`}
-                    className="body-link flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm"
+                    href={`/locations/${loc.slug}/${svc.slug}`}
+                    className="body-link flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm transition hover:border-amber-300 hover:shadow-xs"
                   >
-                    <span>{svc.name}</span>
+                    <span>
+                      {svc.name} in {loc.name}
+                    </span>
                     <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </Link>
                 ))}

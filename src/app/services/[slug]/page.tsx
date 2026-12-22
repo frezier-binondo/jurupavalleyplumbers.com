@@ -260,10 +260,10 @@ export default async function ServiceDetailPage({
                   {LOCATIONS.map((loc) => (
                     <li key={loc.slug}>
                       <Link
-                        href={`/locations/${loc.slug}`}
+                        href={`/locations/${loc.slug}/${service.slug}`}
                         className="body-link text-sm"
                       >
-                        {loc.cityState} ({loc.zipCode})
+                        {service.name} in {loc.cityState} ({loc.zipCode})
                       </Link>
                     </li>
                   ))}
