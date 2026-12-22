@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --color-navy-950: #061326;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #122d52;
+  --color-navy-700: #1b3f70;
+  --color-copper-500: #ea580c;
+  --color-copper-600: #c2410c;
+  --color-amber-500: #f59e0b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #1e293b;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Required body links: clearly underlined with high-contrast pop color on body copy */
+.body-link {
+  color: #0284c7;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: #f59e0b;
+  font-weight: 600;
+  border-radius: 4px;
+  padding: 0 3px;
+  transition: color 180ms ease, background-color 180ms ease,
+    text-decoration-color 180ms ease, box-shadow 180ms ease;
+}
+
+.body-link:hover,
+.body-link:focus-visible,
+.body-link:active {
+  color: #c2410c;
+  background-color: #fef3c7;
+  text-decoration-color: #ea580c;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+}
+
+.body-link-dark {
+  color: #38bdf8;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: #fbbf24;
+  font-weight: 600;
+  border-radius: 4px;
+  padding: 0 3px;
+  transition: color 180ms ease, background-color 180ms ease,
+    text-decoration-color 180ms ease;
+}
+
+.body-link-dark:hover,
+.body-link-dark:focus-visible,
+.body-link-dark:active {
+  color: #fef08a;
+  background-color: rgba(245, 158, 11, 0.22);
+  text-decoration-color: #fef08a;
+}
+
+/* Active navigation link highlight */
+.nav-link-active {
+  color: #ea580c;
+  text-decoration: underline;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 7px;
+  text-decoration-color: #f59e0b;
+  font-weight: 700;
+}
+
+/* Subtle CTA pulse ring */
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(234, 88, 12, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(234, 88, 12, 0);
+  }
+}
+
+.cta-pulse {
+  animation: pulseRing 2.6s infinite;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
